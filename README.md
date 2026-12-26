@@ -19,7 +19,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-The last line should read `Summary: 78/78 checks PASS`. Each row compares a computed
+The last line should read `Summary: 84/84 checks PASS`. Each row compares a computed
 value, rounded to the number of digits printed in the manuscript, with the printed value.
 The bootstrap-based values are reproduced with the fixed seed; NumPy does not guarantee
 identical `Generator` streams across versions, so with another version their last printed
@@ -53,6 +53,8 @@ full list, which is broader than the summary below.
 | First-difference Pearson believer / denier / neutral r | 0.979 / 0.913 / 0.981 |
 | Slope / p of the regression weighted by 1/width² of the bootstrap interval | −0.0007 / 0.71 |
 | Bootstrap bias of L1: 2007 / 2007–2014 mean / 2015–2019 mean | +0.017 / +0.0025 / +0.0001 |
+| Slope p for a start in 2008 / 2009 | 0.84 / 0.32 |
+| Slope / p for a start in 2010; in 2011 | −0.0074 / 0.023; −0.0097 / 0.012 |
 | Bias-corrected slope / p | −0.0002 / 0.94 |
 | Bias-corrected Welch on L1 t / p | 1.79 / 0.10 |
 

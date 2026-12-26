@@ -22,7 +22,7 @@ def linreg_l1_vs_year(years, l1):
     same interval with the normal quantile (ci_low_normal, ci_high_normal), the fitted
     values and the residuals.
     """
-    x = np.asarray(years, dtype=float) - 2007      # x = 0, 1, ..., 12
+    x = np.asarray(years, dtype=float) - 2007      # x = 0, 1, ..., 12 for 2007-2019
     y = np.asarray(l1, dtype=float)
     res = sps.linregress(x, y)
     n = len(x)

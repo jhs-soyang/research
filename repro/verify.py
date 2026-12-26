@@ -97,6 +97,14 @@ REFS = [
     ("hc3_wald_F", "6.06"),
     ("hc3_wald_p", "0.022"),
     ("resid_var_ratio", "5"),
+    # Limitations: slope and p-value of the regression when the series starts in 2008,
+    # 2009, 2010 or 2011 (for 2008 and 2009 the manuscript prints the p-value only)
+    ("start_2008_slope_p", "0.84"),
+    ("start_2009_slope_p", "0.32"),
+    ("start_2010_slope", "-0.0074"),
+    ("start_2010_slope_p", "0.023"),
+    ("start_2011_slope", "-0.0097"),
+    ("start_2011_slope_p", "0.012"),
     # Limitations, computed from the bootstrap: regression weighted by 1 / width^2 of the
     # bootstrap interval; bias of the annual L1 in 2007 and its mean in each window;
     # regression and Welch t-test of the bias-corrected series
@@ -161,6 +169,9 @@ def _computed(inputs):
         "bias_corrected_welch_l1_t": abs(inputs["welch_bc"]["t"]),
         "bias_corrected_welch_l1_p": inputs["welch_bc"]["p"],
     }
+    for start, fit in inputs["lr_start"].items():
+        values[f"start_{start}_slope"] = fit["slope"]
+        values[f"start_{start}_slope_p"] = fit["pvalue"]
     for name in ["welch_f", "welch_m", "welch_l1"]:
         w = inputs[name]
         values[f"{name}_t"] = abs(w["t"])                # the manuscript reports |t|

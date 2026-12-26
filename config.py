@@ -24,6 +24,7 @@ TOST_DELTA = 0.005                 # equivalence margin of the slope, per year (
 CHOW_SPLIT_INDEX = 8               # number of years in the first regime: 2007-2014 | 2015-2019 (iii)
 PRE_WINDOW = (2007, 2014)          # first window of the Welch t-tests (vi)
 POST_WINDOW = (2015, 2019)         # second window of the Welch t-tests (vi)
+START_YEARS = (2008, 2009, 2010, 2011)   # later start years of the regression (Limitations)
 B_BOOTSTRAP = 1000                 # resamples for the 95% intervals of the annual L1 (v)
 B_BIAS = 100_000                   # resamples for the regression weights and the bias of the annual L1 (Limitations)
 # The bias is small compared with the spread of the resampled L1 in the years with few

@@ -118,6 +118,12 @@ def main():
     chow_scan = stats_tests.chow_scan(lr["x"], lr["y"])
     hc3 = stats_tests.hc3_segmented_wald(lr["x"], lr["y"], split_idx=cfg.CHOW_SPLIT_INDEX)
 
+    # Linear regression repeated on the series that starts in a later year (Limitations)
+    lr_start = {}
+    for start in cfg.START_YEARS:
+        later = l1_df[l1_df.Year >= start]
+        lr_start[start] = stats_tests.linreg_l1_vs_year(later.Year, later.L1)
+
     # The checks below (Limitations) use the bootstrap, so their last digits depend on the
     # random draws; they are reproduced with the seed cfg.SEED. They use a separate run
     # with cfg.B_BIAS resamples (see config.py), which takes a few seconds.
@@ -179,6 +185,7 @@ def main():
             "pear_period": pear_period,
             "chow_scan": chow_scan,
             "hc3": hc3,
+            "lr_start": lr_start,
             "ivw": ivw,
             "l1_bias": l1_bias,
             "lr_bc": lr_bc,
